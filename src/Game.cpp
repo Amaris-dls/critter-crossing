@@ -107,11 +107,15 @@ bool Game::init()
 void Game::update(float dt)
 {
 	dragSprite(dragged);
-	time_remaining -= dt;
-	timer_text.getText()->setString(std::to_string(static_cast<int>(time_remaining)));
-    if (time_remaining < 0.0f){
-		time_remaining = 0.0f;	
-		state = LOSE;
+	
+	if (state == PLAY) {
+		time_remaining -= dt;
+		timer_text.getText()->setString(std::to_string(static_cast<int>(time_remaining)));
+
+		if (time_remaining < 0.0f) {
+			time_remaining = 0.0f;
+			state = LOSE;
+		}
 	}
       
 }
@@ -238,12 +242,22 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
 			//passport_rejected = true;
 		}
 		 if (start_button.getText()->getGlobalBounds().contains(click)){
+			 time_remaining = 5.0f;
+			 passport_accepted = false;
+			 passport_rejected = false;
+			 show_text = false;
+			 newAnimal();
 			 state = PLAY;
 		 }
 		 if (quit_button.getText()->getGlobalBounds().contains(click)){
 			 window.close();
 		 }
 		 if (restart_button.getText()->getGlobalBounds().contains(click)) {
+			 time_remaining = 5.0f;
+			 passport_accepted = false;
+			 passport_rejected = false;
+			 show_text = false;
+			 newAnimal();
 			 std::cout << "restart clicked" << std::endl;
 			 state = PLAY;
 			 
