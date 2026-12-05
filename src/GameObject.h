@@ -11,11 +11,13 @@ public:
 
 	sf::Sprite& GetSprite();
 	void SetActive(bool active);
-
-
-private:
+	int speed;
 	unique_ptr<sf::Sprite> sprite;
 	unique_ptr<sf::Texture> texture;
-	bool isActive = true;
 
+	bool initialiseSprite(const std::string& filename);
+	//bool initialiseSprite(const sf::Texture& sourceTexture);
+
+private:
+	bool isActive = true;
 };

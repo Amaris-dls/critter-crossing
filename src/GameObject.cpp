@@ -15,3 +15,17 @@ sf::Sprite& GameObject::GetSprite() {
 void GameObject::SetActive(bool active) {
 	isActive = active;
 }
+
+bool GameObject::initialiseSprite(const std::string& filename) {
+	if (!texture->loadFromFile(filename)) {
+		return false;
+	}
+
+	sprite->setTexture(*texture, true);
+	return true;
+}
+/*
+bool GameObject::initialiseSprite(const sf::Texture& sourceTexture) {
+	sprite->setTexture(sourceTexture, true);
+	return true;
+}*/

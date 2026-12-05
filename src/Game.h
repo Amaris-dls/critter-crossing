@@ -7,6 +7,9 @@
 #include <format>
 #include "TextClass.h"
 #include "GameObject.h"
+#include "Passport.h"
+#include "SoundManager.h"
+#include "Enemy.h"
 #include <array>
 #include <iostream>
 using namespace std;
@@ -25,23 +28,25 @@ class Game
   void keyReleased(const sf::Event::KeyReleased* event);
   void newAnimal();
   void dragSprite(sf::Sprite* sprite);
-  enum GameState{MENU, PLAY, LOSE, WIN};
+  void killPlayer();
+  enum GameState{MENU, PLAY, LOSE, WIN, PAUSE, KILL};
 
  private:
   sf::RenderWindow& window;
   sf::Font* font = new sf::Font();
   
   std::unique_ptr<sf::Texture> background_texture;
-  std::unique_ptr<sf::Sprite> background;
+  std::unique_ptr<GameObject> background;
 
   std::unique_ptr<GameObject> character;
-  std::unique_ptr<GameObject> passport;
+  std::unique_ptr<Passport> passport;
   std::unique_ptr<sf::Texture[]> peoples;
   std::unique_ptr<sf::Texture[]> passports;
   //sf::Texture* passports = new sf::Texture[5];
   TextClass start_button;
   TextClass quit_button;
   GameState state = MENU;
+  bool killing;
 
   unique_ptr<sf::Texture> accept_button_texture;
   unique_ptr<sf::Texture> reject_button_texture;
@@ -77,10 +82,19 @@ class Game
   bool stamp_chosen;
 
   TextClass timer_text;
-  float time_remaining = 5.0f;
+  float time_remaining = 10.0f;
 
   TextClass game_over_text;
   TextClass restart_button;
+
+  unique_ptr<GameObject> instruction_screen;
+  unique_ptr<sf::Texture> instruction_screen_texture;
+  unique_ptr<GameObject> instruction_table;
+  unique_ptr<sf::Texture> instruction_table_texture;
+
+  SoundManager soundManager;
+  unique_ptr<Enemy> soldiers;
+  unique_ptr<sf::Texture> soldiers_texture;
 
 
   //sf::Text* image_names = new sf::Text[8];

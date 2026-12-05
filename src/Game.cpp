@@ -19,7 +19,7 @@ Game::~Game()
 // We call this once after the game class is instantiated
 bool Game::init()
 {
-	if (!font->openFromFile("../Data/Fonts/open-sans/OpenSans-Regular.ttf"))
+	if (!font->openFromFile("Data/Fonts/open-sans/OpenSans-Regular.ttf"))
 	{
 		std::cout << "Failed to load font" << std::endl;
 		return false;
@@ -27,65 +27,50 @@ bool Game::init()
 
 	start_button.makeText("START", font, 30, window.getSize().x / 2 - 100, window.getSize().y / 2);
 	quit_button.makeText("QUIT", font, 30, window.getSize().x / 2 - 100, window.getSize().y / 2 + 100);
-	/*ifstream file;
-	file.open("../src/characters.txt");
-	string path;
-	for (int i = 0; i < 8 && getline(file, path); i++) {
-		if (!peoples[i].loadFromFile(path)) {
-			cout << "faile charaters" << path << endl;
-		}
-		
-	}*/
+
 	peoples = std::make_unique<sf::Texture[]>(8);
 	passports = std::make_unique<sf::Texture[]>(5);
-	peoples[0].loadFromFile("../Data/Images/TLOU/ellie-best.png");
-	peoples[1].loadFromFile("../Data/Images/TLOU/abby-best.png");
-	peoples[2].loadFromFile("../Data/Images/TLOU/joel-best.png");
-	peoples[3].loadFromFile("../Data/Images/TLOU/tommy-good.png");
-	peoples[4].loadFromFile("../Data/Images/TLOU/dina-good.png");
-	peoples[5].loadFromFile("../Data/Images/TLOU/ellie-bad.png");
-	peoples[6].loadFromFile("../Data/Images/TLOU/abby-worst.png");
-	peoples[7].loadFromFile("../Data/Images/TLOU/tommy-bad.png");
-	passports[0].loadFromFile("../Data/Images/TLOU/ellie-passport.png");
-	passports[1].loadFromFile("../Data/Images/TLOU/abby-passport.png");
-	passports[2].loadFromFile("../Data/Images/TLOU/joel-passport.png");
-	passports[3].loadFromFile("../Data/Images/TLOU/tommy-passport.png");
-	passports[4].loadFromFile("../Data/Images/TLOU/dina-passport.png");
+	peoples[0].loadFromFile("Data/Images/TLOU/ellie-best.png");
+	peoples[1].loadFromFile("Data/Images/TLOU/abby-best.png");
+	peoples[2].loadFromFile("Data/Images/TLOU/joel-best.png");
+	peoples[3].loadFromFile("Data/Images/TLOU/tommy-good.png");
+	peoples[4].loadFromFile("Data/Images/TLOU/dina-good.png");
+	peoples[5].loadFromFile("Data/Images/TLOU/ellie-bad.png");
+	peoples[6].loadFromFile("Data/Images/TLOU/abby-worst.png");
+	peoples[7].loadFromFile("Data/Images/TLOU/tommy-bad.png");
 
-	
-	
 	character = std::make_unique<GameObject>();
-	passport = std::make_unique<GameObject>();
-	background_texture = std::make_unique<sf::Texture>();
-	background_texture->loadFromFile("../Data/Images/TLOU/background.png");
-	background = std::make_unique<sf::Sprite>(*background_texture);
+	passport = std::make_unique<Passport>();
+	if(!passport->init(*font)){
+		cout << "Failed to init passport" << endl;
+		return false;
+	}
+	background = std::make_unique<GameObject>();
+	background->initialiseSprite("Data/Images/TLOU/background.png");
 
-	accept_button_texture = std::make_unique<sf::Texture>();
-	accept_button_texture->loadFromFile("../Data/Images/TLOU/green-stamper.png");
-	accept_button = make_unique<GameObject>(*accept_button_texture);
+	accept_button = make_unique<GameObject>();
+	accept_button->initialiseSprite("Data/Images/TLOU/green-stamper.png");
 	accept_button->GetSprite().setScale(sf::Vector2f(0.3f, 0.3f));
-	reject_button_texture = std::make_unique<sf::Texture>();
-	reject_button_texture->loadFromFile("../Data/Images/TLOU/red-stamper.png");
-	reject_button = make_unique<GameObject>(*reject_button_texture);
+	reject_button = make_unique<GameObject>();
+	reject_button->initialiseSprite("Data/Images/TLOU/red-stamper.png");
 	reject_button->GetSprite().setScale(sf::Vector2f(0.3f, 0.3f));
 	accept_button->GetSprite().setPosition(sf::Vector2f(window.getSize().x/2 +300, window.getSize().y - 200));
 	reject_button->GetSprite().setPosition(sf::Vector2f(window.getSize().x/2 + 150, window.getSize().y - 200));
 	context_show = false;
 	dragged = nullptr;
 
-	accept = std::make_unique<sf::Texture>();
-	accept->loadFromFile("../Data/Images/Critter Crossing/accept.png");
-	accept_sprite = make_unique<GameObject>(*accept);
-	reject = std::make_unique<sf::Texture>();
-	reject->loadFromFile("../Data/Images/Critter Crossing/reject.png");
-	reject_sprite = make_unique<GameObject>(*reject);
+	accept_sprite = make_unique<GameObject>();
+	accept_sprite->initialiseSprite("Data/Images/TLOU/accept_tlou.png");
+	accept_sprite->GetSprite().setScale(sf::Vector2f(0.1f, 0.1f));
+	reject_sprite = make_unique<GameObject>();
+	reject_sprite->initialiseSprite("Data/Images/TLOU/reject_tlou.png");
+	reject_sprite->GetSprite().setScale(sf::Vector2f(0.1f, 0.1f));
 	passport_accepted = false;
 	passport_rejected = false;
 	clicked_button = false;
 	show_text = false;
-	table_texture = std::make_unique<sf::Texture>();
-	table_texture->loadFromFile("../Data/Images/TLOU/table.png");
-	table = std::make_unique<GameObject>(*table_texture);
+	table = std::make_unique<GameObject>();
+	table->initialiseSprite("Data/Images/TLOU/table.png");
 	table->GetSprite().setPosition(sf::Vector2f(-50, window.getSize().y - 160));
 	
 	result_text.makeText("You have guessed correctly!", font, 30, window.getSize().x / 2 - 100, window.getSize().y / 2 + 100);
@@ -95,9 +80,33 @@ bool Game::init()
 	should_accept = false;
 	newAnimal();
 
-	timer_text.makeText("Time: 5", font, 30, 50, 50);
+	timer_text.makeText("Time: 100", font, 30, 50, 50);
 	restart_button.makeText( "RESTART", font, 30, window.getSize().x / 2 - 100, window.getSize().y / 2);
 	game_over_text.makeText("GAME OVER", font, 30, window.getSize().x / 2 - 100, window.getSize().y / 2 + 100);
+
+	instruction_screen = std::make_unique<GameObject>();
+	instruction_screen->initialiseSprite("Data/Images/TLOU/instructions_picked.png");
+	instruction_table = std::make_unique<GameObject>();
+	instruction_table->initialiseSprite("Data/Images/TLOU/instructions_down.png");
+	instruction_table->GetSprite().setPosition(sf::Vector2f(50, window.getSize().y - 100));
+	instruction_table->GetSprite().setScale({0.5f, 0.5f});
+
+	if (soundManager.loadMusic("Data/Images/TLOU/background_music.mp3")) {
+		soundManager.playMusic(true);
+	}
+	soundManager.loadSound("button", "Data/Images/TLOU/button_click.mp3");
+	soundManager.loadSound("stamp", "Data/Images/TLOU/stamp_sound.mp3");
+	soundManager.loadSound("reload", "Data/Images/TLOU/reload.mp3");
+	soundManager.loadSound("shot", "Data/Images/TLOU/shot.mp3");
+
+	soldiers = std::make_unique<Enemy>();
+	soldiers_texture = std::make_unique<sf::Texture>();
+	soldiers->initialiseSprite(*soldiers_texture);
+	soldiers->GetSprite().setPosition(sf::Vector2f(window.getSize().x, 150));
+	soldiers->GetSprite().setScale(sf::Vector2f(0.9f, 0.9f));
+	soldiers->setSpeed(100);
+	soldiers->setDirection(DirVector(-1, 0));
+	killing = false;
 
   return true;
 }
@@ -106,29 +115,41 @@ bool Game::init()
 // use it for everything that needs to update between frames
 void Game::update(float dt)
 {
-	dragSprite(dragged);
-	
-	if (state == PLAY) {
-		time_remaining -= dt;
-		timer_text.getText()->setString(std::to_string(static_cast<int>(time_remaining)));
+	switch(state)
+	{
+		case PLAY:
+			time_remaining -= dt;
+			timer_text.getText()->setString(std::to_string(static_cast<int>(time_remaining)));
 
-		if (time_remaining < 0.0f) {
-			time_remaining = 0.0f;
-			state = LOSE;
-		}
+			if (time_remaining < 0.0f) {
+				time_remaining = 0.0f;
+				state = LOSE;
+			}
+			break;
+		case KILL:
+			soldiers->GetSprite().move({soldiers->getDirection().x * soldiers->getSpeed() * dt, 0.f});
+			if(soldiers->GetSprite().getPosition().x < 500){
+				soldiers->GetSprite().setPosition(sf::Vector2f(500, 150));
+				soundManager.playSound("shot", false);
+				state = LOSE;
+			}
+			break;
+
 	}
+	
+	
+	dragSprite(dragged);
       
 }
 
 // Runs after update, use it to tell the window what to draw this frame
 void Game::render()
 {
-	window.draw(*background);
+	window.draw(background->GetSprite());
 	switch (state) {
-		case PLAY:
-			
+		case PLAY :
 			window.draw(character->GetSprite());
-			window.draw(passport->GetSprite());
+			passport->draw(window);
 			window.draw(table->GetSprite());
 			if(passport_accepted == true){
 				accept_sprite->GetSprite().setPosition(sf::Vector2f(passport->GetSprite().getPosition().x, passport->GetSprite().getPosition().y));
@@ -146,6 +167,7 @@ void Game::render()
 				window.draw(accept_button->GetSprite());
 				window.draw(reject_button->GetSprite());
 			}
+			window.draw(instruction_table->GetSprite());
 			break;
 		case MENU:
 			window.draw(*start_button.getText());
@@ -155,6 +177,7 @@ void Game::render()
 		case LOSE:
 				window.draw(*game_over_text.getText());
 				window.draw(*restart_button.getText());
+				window.draw(*result_text.getText());
 				/*passport_accepted = false;
 				passport_rejected = false;
 				clicked_button = false;
@@ -163,13 +186,20 @@ void Game::render()
 				should_accept = false;
 				context_show = false;*/
 				break;
-				
-
+		case PAUSE:
+			window.draw(character->GetSprite());
+			window.draw(table->GetSprite());
+			instruction_screen->GetSprite().setPosition(sf::Vector2f(250, 100));
+			window.draw(instruction_screen->GetSprite());
+			
+			break;
+		case KILL:
+			window.draw(soldiers->GetSprite());
+			window.draw(character->GetSprite());
+			window.draw(table->GetSprite());
+			window.draw(instruction_table->GetSprite());
+			break;
 	}
-	
-	
-
-
 }
 
 void Game::newAnimal() {
@@ -189,13 +219,13 @@ void Game::newAnimal() {
 	float characterHeight = bounds.size.y;
 	character->GetSprite().setPosition(sf::Vector2f(
 		window.getSize().x / 12.f - 50.f,
-		window.getSize().y - characterHeight
+		window.getSize().y - characterHeight - 50.f
 	));
 
-	passport->GetSprite().setTexture(passports[passport_index]);
-	passport->GetSprite().setScale({ 0.6f, 0.6f });
+	passport->generate(passport_index, *font);
+	passport->setScale({ 0.6f, 0.6f });
 	//passport->setPosition(sf::Vector2(window.getSize().x / 2, window.getSize().y / 2));
-	passport->GetSprite().setPosition(sf::Vector2f(window.getSize().x / 2 , window.getSize().y / 2 -200));
+	passport->setPosition(sf::Vector2f(window.getSize().x / 2 , window.getSize().y / 2 -200));
 }
 
 void Game::dragSprite(sf::Sprite* sprite) {
@@ -242,7 +272,8 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
 			//passport_rejected = true;
 		}
 		 if (start_button.getText()->getGlobalBounds().contains(click)){
-			 time_remaining = 5.0f;
+			soundManager.playSound("button", false);
+			 time_remaining = 100.0f;
 			 passport_accepted = false;
 			 passport_rejected = false;
 			 show_text = false;
@@ -250,10 +281,12 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
 			 state = PLAY;
 		 }
 		 if (quit_button.getText()->getGlobalBounds().contains(click)){
+			soundManager.playSound("button", false);
 			 window.close();
 		 }
 		 if (restart_button.getText()->getGlobalBounds().contains(click)) {
-			 time_remaining = 5.0f;
+			soundManager.playSound("button", false);
+			 time_remaining = 100.0f;
 			 passport_accepted = false;
 			 passport_rejected = false;
 			 show_text = false;
@@ -262,6 +295,17 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
 			 state = PLAY;
 			 
 		 }
+		 if(instruction_table->GetSprite().getGlobalBounds().contains(click)){
+			soundManager.playSound("button", false);
+			 state = PAUSE; 
+		 }
+		 if(instruction_screen->GetSprite().getGlobalBounds().contains(click)){
+			if(state == PAUSE){
+				soundManager.playSound("button", false);
+				state = PLAY;
+			}
+		 }
+			
 		
 	}
 	/*if (event->button == sf::Mouse::Button::Right){
@@ -282,24 +326,55 @@ void Game::mouseButtonReleased(const sf::Event::MouseButtonReleased* event)
 	if (event->button == sf::Mouse::Button::Left)
 	{
 		if(dragged == &passport->GetSprite() && passport->GetSprite().getPosition().y < 100 && passport->GetSprite().getPosition().x < 100){
-			if(passport_accepted == true || passport_rejected == true){
-				if(should_accept){
-					result_text.getText()->setString("You have guessed correctly!");
+			if(passport_accepted == true){
+				if(should_accept || passport->getIllegalTrue() == false){
+					//result_text.getText()->setString("You have guessed correctly!");	
 					show_text = true;
+					newAnimal();
 				}
-				else{
-					result_text.getText()->setString("You have guessed incorrectly!");
-					show_text = true;
+				else if (!should_accept || passport->getIllegalTrue()){
+					killPlayer();
+					//state = LOSE;
+					std::cout << "You have guessed incorrectly!" << std::endl;
+					if(!should_accept){
+						result_text.getText()->setString("Their passport did not match their identity!");
+					}
+					else{
+						result_text.getText()->setString("They are affiliated with a criminal organization!");
+					}
+					
+				 show_text = true;
 				}
-				newAnimal();
+				accept_button->GetSprite().setPosition(sf::Vector2f(window.getSize().x/2 +300, window.getSize().y - 200));
+				reject_button->GetSprite().setPosition(sf::Vector2f(window.getSize().x/2 + 150, window.getSize().y - 200));
 				passport_accepted = false;
 				passport_rejected = false;
 				clicked_button = false;
+			} 
+			if (passport_rejected == true){
+				if(!should_accept || passport->getIllegalTrue()){
+					//result_text.getText()->setString("You have guessed correctly!");
+					show_text = true;
+					newAnimal();
+				}
+				else if (should_accept || passport->getIllegalTrue() == false){
+					killPlayer();
+					//state = LOSE;
+					std::cout << "You have guessed incorrectly!" << std::endl;
+					//result_text.getText()->setString("You have guessed incorrectly!");
+					show_text = true;
+				}	
 			}
+				accept_button->GetSprite().setPosition(sf::Vector2f(window.getSize().x/2 +300, window.getSize().y - 200));
+				reject_button->GetSprite().setPosition(sf::Vector2f(window.getSize().x/2 + 150, window.getSize().y - 200));
+				passport_accepted = false;
+				passport_rejected = false;
+				clicked_button = false;
 		}
 		if(dragged == &accept_button->GetSprite() || dragged == &reject_button->GetSprite()){
 			click = static_cast<sf::Vector2f>(position);
 			if(passport->GetSprite().getGlobalBounds().contains(click)){
+				soundManager.playSound("stamp", false);
 				if(dragged == &accept_button->GetSprite()){
 					passport_accepted = true;
 				}
@@ -310,6 +385,13 @@ void Game::mouseButtonReleased(const sf::Event::MouseButtonReleased* event)
 		}
 		dragged = nullptr;
 	}
+}
+
+void Game::killPlayer(){
+
+	soldiers->GetSprite().setPosition(sf::Vector2f(window.getSize().x, 150));
+	soundManager.playSound("reload", false);
+	state = KILL;
 }
 
 // Called by event polling when a KeyPressed event is found
@@ -333,4 +415,3 @@ void Game::keyReleased(const sf::Event::KeyReleased* event)
 	}
 
 }
-				
