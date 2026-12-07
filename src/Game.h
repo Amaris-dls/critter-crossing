@@ -29,7 +29,7 @@ class Game
   void newAnimal();
   void dragSprite(sf::Sprite* sprite);
   void killPlayer();
-  enum GameState{MENU, PLAY, LOSE, WIN, PAUSE, KILL};
+  enum GameState{MENU, INFO, PLAY, LOSE, WIN, PAUSE, KILL};
 
  private:
   sf::RenderWindow& window;
@@ -48,13 +48,8 @@ class Game
   GameState state = MENU;
   bool killing;
 
-  unique_ptr<sf::Texture> accept_button_texture;
-  unique_ptr<sf::Texture> reject_button_texture;
   unique_ptr<GameObject> accept_button;
   unique_ptr<GameObject> reject_button;
-  unique_ptr<sf::Texture> accept;
-  unique_ptr<sf::Texture> reject;
-  unique_ptr<sf::Texture> table_texture;
   std::unique_ptr<GameObject> accept_sprite;
   std::unique_ptr<GameObject> reject_sprite;
   bool context_show = false;
@@ -88,13 +83,13 @@ class Game
   TextClass restart_button;
 
   unique_ptr<GameObject> instruction_screen;
-  unique_ptr<sf::Texture> instruction_screen_texture;
   unique_ptr<GameObject> instruction_table;
-  unique_ptr<sf::Texture> instruction_table_texture;
+  unique_ptr<GameObject> tasks;
 
   SoundManager soundManager;
   unique_ptr<Enemy> soldiers;
   unique_ptr<sf::Texture> soldiers_texture;
+
 
 
   //sf::Text* image_names = new sf::Text[8];

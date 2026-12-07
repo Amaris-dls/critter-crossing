@@ -19,7 +19,7 @@ Game::~Game()
 // We call this once after the game class is instantiated
 bool Game::init()
 {
-	if (!font->openFromFile("Data/Fonts/open-sans/OpenSans-Regular.ttf"))
+	if (!font->openFromFile("Data/Fonts/ff-din/Barlow/Barlow-Regular.ttf"))
 	{
 		std::cout << "Failed to load font" << std::endl;
 		return false;
@@ -90,6 +90,11 @@ bool Game::init()
 	instruction_table->initialiseSprite("Data/Images/TLOU/instructions_down.png");
 	instruction_table->GetSprite().setPosition(sf::Vector2f(50, window.getSize().y - 100));
 	instruction_table->GetSprite().setScale({0.5f, 0.5f});
+	
+	tasks = std::make_unique<GameObject>();
+	tasks->initialiseSprite("Data/Images/TLOU/tasks.png");
+	tasks->GetSprite().setScale({1.5f, 1.5f});
+	tasks->GetSprite().setPosition(sf::Vector2f(window.getSize().x / 2 - tasks->GetSprite().getGlobalBounds().size.x / 2, window.getSize().y / 2 - tasks->GetSprite().getGlobalBounds().size.y / 2));
 
 	if (soundManager.loadMusic("Data/Images/TLOU/background_music.mp3")) {
 		soundManager.playMusic(true);
@@ -147,6 +152,9 @@ void Game::render()
 {
 	window.draw(background->GetSprite());
 	switch (state) {
+		case INFO:
+			window.draw(tasks->GetSprite());
+			break;
 		case PLAY :
 			window.draw(character->GetSprite());
 			passport->draw(window);
@@ -197,7 +205,6 @@ void Game::render()
 			window.draw(soldiers->GetSprite());
 			window.draw(character->GetSprite());
 			window.draw(table->GetSprite());
-			window.draw(instruction_table->GetSprite());
 			break;
 	}
 }
@@ -248,6 +255,7 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
 	// You can tell which button was pressed by comparing it to SFML's definitions of mouse buttons
 	if (event->button == sf::Mouse::Button::Left)
 	{
+		const GameState now_state = state;
 		std::cout << "Left button pressed"<< std::endl;
 		click = static_cast<sf::Vector2f>(position);
 		//mouse_position = sf::Mouse::getPosition(window);
@@ -271,20 +279,20 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
 			//clicked_button = true;
 			//passport_rejected = true;
 		}
-		 if (start_button.getText()->getGlobalBounds().contains(click)){
+		 if (start_button.getText()->getGlobalBounds().contains(click) && now_state == MENU){
 			soundManager.playSound("button", false);
 			 time_remaining = 100.0f;
 			 passport_accepted = false;
 			 passport_rejected = false;
 			 show_text = false;
 			 newAnimal();
-			 state = PLAY;
+			 state = INFO;
 		 }
 		 if (quit_button.getText()->getGlobalBounds().contains(click)){
 			soundManager.playSound("button", false);
 			 window.close();
 		 }
-		 if (restart_button.getText()->getGlobalBounds().contains(click)) {
+		 if (restart_button.getText()->getGlobalBounds().contains(click) && now_state == LOSE) {
 			soundManager.playSound("button", false);
 			 time_remaining = 100.0f;
 			 passport_accepted = false;
@@ -295,16 +303,19 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
 			 state = PLAY;
 			 
 		 }
-		 if(instruction_table->GetSprite().getGlobalBounds().contains(click)){
+		 if(instruction_table->GetSprite().getGlobalBounds().contains(click) && now_state == PLAY){
 			soundManager.playSound("button", false);
 			 state = PAUSE; 
 		 }
-		 if(instruction_screen->GetSprite().getGlobalBounds().contains(click)){
-			if(state == PAUSE){
-				soundManager.playSound("button", false);
-				state = PLAY;
-			}
+		 if(instruction_screen->GetSprite().getGlobalBounds().contains(click) && now_state == PAUSE){
+			soundManager.playSound("button", false);
+			state = PLAY;
 		 }
+		 if(tasks->GetSprite().getGlobalBounds().contains(click) && now_state == INFO){
+			soundManager.playSound("button", false);
+			state = PLAY;
+		 }
+
 			
 		
 	}
@@ -333,16 +344,8 @@ void Game::mouseButtonReleased(const sf::Event::MouseButtonReleased* event)
 					newAnimal();
 				}
 				else if (!should_accept || passport->getIllegalTrue()){
-					killPlayer();
-					//state = LOSE;
 					std::cout << "You have guessed incorrectly!" << std::endl;
-					if(!should_accept){
-						result_text.getText()->setString("Their passport did not match their identity!");
-					}
-					else{
-						result_text.getText()->setString("They are affiliated with a criminal organization!");
-					}
-					
+					killPlayer();
 				 show_text = true;
 				}
 				accept_button->GetSprite().setPosition(sf::Vector2f(window.getSize().x/2 +300, window.getSize().y - 200));
@@ -359,7 +362,6 @@ void Game::mouseButtonReleased(const sf::Event::MouseButtonReleased* event)
 				}
 				else if (should_accept || passport->getIllegalTrue() == false){
 					killPlayer();
-					//state = LOSE;
 					std::cout << "You have guessed incorrectly!" << std::endl;
 					//result_text.getText()->setString("You have guessed incorrectly!");
 					show_text = true;
