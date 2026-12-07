@@ -305,16 +305,18 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
 			soundManager.playSound("button", false);
 			 window.close();
 		 }
-		 if (restart_button.getText()->getGlobalBounds().contains(click) && now_state == LOSE) {
+		 if (restart_button.getText()->getGlobalBounds().contains(click) &&
+			 (now_state == LOSE || now_state == WIN)) {
 			soundManager.playSound("button", false);
-			 time_remaining = 100.0f;
-			 passport_accepted = false;
-			 passport_rejected = false;
-			 show_text = false;
-			 newAnimal();
-			 std::cout << "restart clicked" << std::endl;
-			 state = PLAY;
-			 
+			time_remaining = 100.0f;
+			passport_accepted = false;
+			passport_rejected = false;
+			show_text = false;
+			entry_tracker = 0;
+			entry_tracker_text->getText()->setString("0");
+			newAnimal();
+			std::cout << "restart clicked" << std::endl;
+			state = PLAY;
 		 }
 		 if(instruction_table->GetSprite().getGlobalBounds().contains(click) && now_state == PLAY){
 			soundManager.playSound("button", false);
