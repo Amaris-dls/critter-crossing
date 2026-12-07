@@ -113,6 +113,11 @@ bool Game::init()
 	soldiers->setDirection(DirVector(-1, 0));
 	killing = false;
 
+	int entry_limit = 1;
+	int entry_tracker = 0;
+	entry_tracker_text = std::make_unique<TextClass>();
+	entry_tracker_text->makeText(std::to_string(entry_tracker), font, 30, window.getSize().x - 100, 50);
+
   return true;
 }
 
@@ -176,6 +181,7 @@ void Game::render()
 				window.draw(reject_button->GetSprite());
 			}
 			window.draw(instruction_table->GetSprite());
+			window.draw(*entry_tracker_text->getText());
 			break;
 		case MENU:
 			window.draw(*start_button.getText());
@@ -341,6 +347,7 @@ void Game::mouseButtonReleased(const sf::Event::MouseButtonReleased* event)
 				if(should_accept || passport->getIllegalTrue() == false){
 					//result_text.getText()->setString("You have guessed correctly!");	
 					show_text = true;
+					checkEntries();
 					newAnimal();
 				}
 				else if (!should_accept || passport->getIllegalTrue()){
@@ -359,6 +366,7 @@ void Game::mouseButtonReleased(const sf::Event::MouseButtonReleased* event)
 					//result_text.getText()->setString("You have guessed correctly!");
 					show_text = true;
 					newAnimal();
+					
 				}
 				else if (should_accept || passport->getIllegalTrue() == false){
 					killPlayer();
@@ -394,6 +402,14 @@ void Game::killPlayer(){
 	soldiers->GetSprite().setPosition(sf::Vector2f(window.getSize().x, 150));
 	soundManager.playSound("reload", false);
 	state = KILL;
+}
+
+void Game::checkEntries(){
+	entry_tracker++;
+	entry_tracker_text->getText()->setString(std::to_string(entry_tracker));
+	if(entry_tracker > entry_limit){
+		killPlayer();
+	}
 }
 
 // Called by event polling when a KeyPressed event is found

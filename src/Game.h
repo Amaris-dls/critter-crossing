@@ -30,6 +30,7 @@ class Game
   void dragSprite(sf::Sprite* sprite);
   void killPlayer();
   enum GameState{MENU, INFO, PLAY, LOSE, WIN, PAUSE, KILL};
+  void checkEntries();
 
  private:
   sf::RenderWindow& window;
@@ -89,6 +90,10 @@ class Game
   SoundManager soundManager;
   unique_ptr<Enemy> soldiers;
   unique_ptr<sf::Texture> soldiers_texture;
+  int entry_limit = 10;
+  int entry_tracker = 0;
+  std::unique_ptr<TextClass> entry_tracker_text;
+  bool correct = true;
 
 
 
