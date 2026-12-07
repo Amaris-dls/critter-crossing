@@ -113,8 +113,8 @@ bool Game::init()
 	soldiers->setDirection(DirVector(-1, 0));
 	killing = false;
 
-	int entry_limit = 1;
-	int entry_tracker = 0;
+	entry_limit = 1;
+	entry_tracker = 0;
 	entry_tracker_text = std::make_unique<TextClass>();
 	entry_tracker_text->makeText(std::to_string(entry_tracker), font, 30, window.getSize().x - 100, 50);
 
@@ -133,7 +133,8 @@ void Game::update(float dt)
 
 			if (time_remaining < 0.0f) {
 				time_remaining = 0.0f;
-				state = LOSE;
+				game_over_text.getText()->setString("Time's up! You win!");
+				state = WIN;
 			}
 			break;
 		case KILL:
@@ -212,6 +213,10 @@ void Game::render()
 			window.draw(character->GetSprite());
 			window.draw(table->GetSprite());
 			break;
+		case WIN:
+			window.draw(*game_over_text.getText());
+			window.draw(*restart_button.getText());
+			break;
 	}
 }
 
@@ -225,7 +230,7 @@ void Game::newAnimal() {
 	else {
 		should_accept = false;
 	}
-	character->GetSprite().setTexture(peoples[animal_index], true);
+	character->GetSprite().setTexture(peoples[passport_index], true);
 	character->GetSprite().setScale({ 0.9f, 0.9f });
 
 	const sf::FloatRect bounds = character->GetSprite().getGlobalBounds();
@@ -291,6 +296,8 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
 			 passport_accepted = false;
 			 passport_rejected = false;
 			 show_text = false;
+			 entry_tracker = 0;
+			 entry_tracker_text->getText()->setString("0");
 			 newAnimal();
 			 state = INFO;
 		 }
@@ -366,13 +373,17 @@ void Game::mouseButtonReleased(const sf::Event::MouseButtonReleased* event)
 					//result_text.getText()->setString("You have guessed correctly!");
 					show_text = true;
 					newAnimal();
-					
 				}
 				else if (should_accept || passport->getIllegalTrue() == false){
-					killPlayer();
-					std::cout << "You have guessed incorrectly!" << std::endl;
+					if(entry_tracker < entry_limit){
+						killPlayer();
+						std::cout << "You have guessed incorrectly!" << std::endl;
+					}
+					else if(entry_tracker == entry_limit){
+						newAnimal();
+					}
 					//result_text.getText()->setString("You have guessed incorrectly!");
-					show_text = true;
+					//show_text = true;
 				}	
 			}
 				accept_button->GetSprite().setPosition(sf::Vector2f(window.getSize().x/2 +300, window.getSize().y - 200));

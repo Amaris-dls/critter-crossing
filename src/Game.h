@@ -1,4 +1,3 @@
-
 #ifndef SFML_GAME_H
 #define SFML_GAME_H
 
@@ -90,7 +89,7 @@ class Game
   SoundManager soundManager;
   unique_ptr<Enemy> soldiers;
   unique_ptr<sf::Texture> soldiers_texture;
-  int entry_limit = 10;
+  int entry_limit = 1;
   int entry_tracker = 0;
   std::unique_ptr<TextClass> entry_tracker_text;
   bool correct = true;
