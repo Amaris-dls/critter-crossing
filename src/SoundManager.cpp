@@ -29,7 +29,7 @@ void SoundManager::playSound(const std::string& key, bool isLoop, float volume, 
         attempts++;
     }
     sf::Sound& sound = sound_pool[pool_index];
-    sound.setBuffer(iterator->second);
+    sound.setBuffer(iterator->second); 
     sound.setLooping(isLoop);
     sound.setVolume(volume);
     sound.setPitch(pitch);

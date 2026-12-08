@@ -8,6 +8,7 @@
 #include "GameObject.h"
 #include "Passport.h"
 #include "SoundManager.h"
+#include "Characters.h"
 #include "Enemy.h"
 #include <array>
 #include <iostream>
@@ -38,7 +39,7 @@ class Game
   std::unique_ptr<sf::Texture> background_texture;
   std::unique_ptr<GameObject> background;
 
-  std::unique_ptr<GameObject> character;
+  std::unique_ptr<Characters> character;
   std::unique_ptr<Passport> passport;
   std::unique_ptr<sf::Texture[]> peoples;
   std::unique_ptr<sf::Texture[]> passports;

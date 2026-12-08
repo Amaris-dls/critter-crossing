@@ -33,13 +33,7 @@ void Passport::setName(sf::Font& font) {
 	name = *names.at(name_index);
 
 	name_text = make_unique<TextClass>();
-	name_text->makeText(
-		name,
-		&font,
-		30,
-		static_cast<int>(passportPosition.x + 100.f * passportScale.x),
-		static_cast<int>(passportPosition.y + 145.f * passportScale.y)
-	);
+	name_text->makeText(name, &font, 25, passportPosition.x + 250.f * passportScale.x, passportPosition.y + 400.f * passportScale.y, sf::Color::Black);
 }
 
 string Passport::getName() const {
@@ -94,26 +88,35 @@ bool Passport::getIllegalTrue(){
     return fail;
 }
 
-void Passport::makePassport(int passportIndex) {
-	if (passportIndex < 0 || passportIndex >= base_name.size()) {
-		return;
-	}
+void Passport::makePassport(PersonID person)
+{
+    int passportIndex = 0;
 
-	passport_texture = make_unique<sf::Texture>();
+    switch (person)
+    {
+        case PersonID::ELLIE: passportIndex = 0; break;
+        case PersonID::ABBY:  passportIndex = 1; break;
+        case PersonID::JOEL:  passportIndex = 2; break;
+        case PersonID::TOMMY: passportIndex = 3; break;
+        case PersonID::DINA:  passportIndex = 4; break;
+    }
 
-	const string& imagePath = *base_name.at(passportIndex);
-	if (!passport_texture->loadFromFile(imagePath)) {
-		std::cout << "Failed to load passport: " << imagePath << std::endl;
-		return;
-	}
+    passport_texture = make_unique<sf::Texture>();
 
-	passport = make_unique<GameObject>(*passport_texture);
+    const string& imagePath = *base_name.at(passportIndex);
+    if (!passport_texture->loadFromFile(imagePath))
+    {
+        std::cout << "Failed to load passport: " << imagePath << std::endl;
+        return;
+    }
+
+    passport = make_unique<GameObject>(*passport_texture);
 }
 
-void Passport::generate(int passportIndex, sf::Font& font) {
+void Passport::generate(PersonID person, sf::Font& font) {
 	this->font = &font;
 
-	makePassport(passportIndex);
+	makePassport(person);
 	setName(font);
 	illegal_symbol = isIllegal();
 }
@@ -127,15 +130,15 @@ void Passport::setPosition(sf::Vector2f position) {
 
 	if (name_text && name_text->getText()) {
 		name_text->getText()->setPosition({
-			position.x + 200.f * passportScale.x,
-			position.y + 300.f * passportScale.y
+			position.x + 100000.f * passportScale.x,
+			position.y + 100000.f * passportScale.y
 		});
 	}
 
 	if (illegal_image) {
 		illegal_image->GetSprite().setPosition({
-			position.x + 150.f * passportScale.x,
-			position.y + 150.f * passportScale.y
+			position.x + 250.f * passportScale.x,
+			position.y + 400.f * passportScale.y
 		});
 	}
 }
@@ -154,7 +157,7 @@ void Passport::setScale(sf::Vector2f scale) {
 	if (illegal_image) {
 		illegal_image->GetSprite().setScale(scale);
 	}
-
+ 
 	setPosition(passportPosition);
 }
 
@@ -167,8 +170,8 @@ void Passport::draw(sf::RenderWindow& window) {
 
 	if (name_text && name_text->getText()) {
 		name_text->getText()->setPosition({
-			passport->GetSprite().getPosition().x + 200.f * passportScale.x,
-			passport->GetSprite().getPosition().y + 300.f * passportScale.y
+			passport->GetSprite().getPosition().x + 235.f * passportScale.x,
+			passport->GetSprite().getPosition().y + 360.f * passportScale.y
 		});
 		window.draw(*name_text->getText());
 	}

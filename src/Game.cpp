@@ -30,16 +30,16 @@ bool Game::init()
 
 	peoples = std::make_unique<sf::Texture[]>(8);
 	passports = std::make_unique<sf::Texture[]>(5);
-	peoples[0].loadFromFile("Data/Images/TLOU/ellie-best.png");
+/*	peoples[0].loadFromFile("Data/Images/TLOU/ellie-best.png");
 	peoples[1].loadFromFile("Data/Images/TLOU/abby-best.png");
 	peoples[2].loadFromFile("Data/Images/TLOU/joel-best.png");
 	peoples[3].loadFromFile("Data/Images/TLOU/tommy-good.png");
 	peoples[4].loadFromFile("Data/Images/TLOU/dina-good.png");
 	peoples[5].loadFromFile("Data/Images/TLOU/ellie-bad.png");
 	peoples[6].loadFromFile("Data/Images/TLOU/abby-worst.png");
-	peoples[7].loadFromFile("Data/Images/TLOU/tommy-bad.png");
+	peoples[7].loadFromFile("Data/Images/TLOU/tommy-bad.png");*/
 
-	character = std::make_unique<GameObject>();
+	character = std::make_unique<Characters>();
 	passport = std::make_unique<Passport>();
 	if(!passport->init(*font)){
 		cout << "Failed to init passport" << endl;
@@ -221,16 +221,21 @@ void Game::render()
 }
 
 void Game::newAnimal() {
-	int animal_index = rand() % 8;
-	int passport_index = rand() % 5;
-
-	if (animal_index == passport_index) {
-		should_accept = true;
-	}
-	else {
+	PersonID passport_person = static_cast<PersonID>(rand()%5);
+	bool illegal = rand() % 2;
+	//eg returns, ELLIE
+	passport->generate(passport_person, *font);
+	passport->setScale({ 0.6f, 0.6f });
+	//passport->setPosition(sf::Vector2(window.getSize().x / 2, window.getSize().y / 2));
+	passport->setPosition(sf::Vector2f(window.getSize().x / 2 , window.getSize().y / 2 -200));
+	if(illegal){
 		should_accept = false;
 	}
-	character->GetSprite().setTexture(peoples[passport_index], true);
+	else if(!illegal){
+		should_accept = true;
+	}
+	character->generate(passport_person, illegal);
+	//character->GetSprite().setTexture(peoples[passport_index], true);
 	character->GetSprite().setScale({ 0.9f, 0.9f });
 
 	const sf::FloatRect bounds = character->GetSprite().getGlobalBounds();
@@ -240,10 +245,7 @@ void Game::newAnimal() {
 		window.getSize().y - characterHeight - 50.f
 	));
 
-	passport->generate(passport_index, *font);
-	passport->setScale({ 0.6f, 0.6f });
-	//passport->setPosition(sf::Vector2(window.getSize().x / 2, window.getSize().y / 2));
-	passport->setPosition(sf::Vector2f(window.getSize().x / 2 , window.getSize().y / 2 -200));
+	
 }
 
 void Game::dragSprite(sf::Sprite* sprite) {
