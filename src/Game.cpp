@@ -351,7 +351,7 @@ void Game::mouseButtonReleased(const sf::Event::MouseButtonReleased* event)
 	//Works the same as MouseButtonPressed
 	if (event->button == sf::Mouse::Button::Left)
 	{
-		if(dragged == &passport->GetSprite() && passport->GetSprite().getPosition().y < 100 && passport->GetSprite().getPosition().x < 100){
+		if(dragged == &passport->GetSprite() && passport->GetSprite().getPosition().x + passport->GetSprite().getGlobalBounds().size.x < character->GetSprite().getPosition().x + character->GetSprite().getGlobalBounds().size.x){
 			if(passport_accepted == true){
 				if(should_accept || passport->getIllegalTrue() == false){
 					//result_text.getText()->setString("You have guessed correctly!");	
@@ -398,10 +398,10 @@ void Game::mouseButtonReleased(const sf::Event::MouseButtonReleased* event)
 			click = static_cast<sf::Vector2f>(position);
 			if(passport->GetSprite().getGlobalBounds().contains(click)){
 				soundManager.playSound("stamp", false);
-				if(dragged == &accept_button->GetSprite()){
+				if(dragged == &accept_button->GetSprite() && !passport_rejected){
 					passport_accepted = true;
 				}
-				else{
+				else if (dragged == &reject_button->GetSprite() && !passport_accepted){
 					passport_rejected = true;
 				}
 			}
