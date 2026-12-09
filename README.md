@@ -6,7 +6,7 @@ Extensions added:
     - manual passport stamping
     - extra assets: changed theme, aim of the game
     - OOP: 
-      Inheritance: GameObject class extended by enemy, 
+      Inheritance: GameObject class extended by enemy, GameObject class extended by characters
       Representing different objects: Passport class, Text Class, Vector Class, Sound Manager class
     - Vectors & Smart Pointers
   My Own Extensions:
