@@ -16,7 +16,7 @@ void Enemy::setSpeed(int spee)
 }
 
 bool Enemy::initialiseSprite(sf::Texture& sprite_texture){
-    if (!texture->loadFromFile("Data/Images/TLOU/fedra_soldiers.png")) {
+    if (!texture->loadFromFile("../Data/Images/TLOU/fedra_soldiers.png")) {
         return false;
     }
 

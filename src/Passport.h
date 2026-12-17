@@ -44,17 +44,17 @@ private:
 
 	vector<unique_ptr<string>> base_name;
 	vector<string> base_name_list = {
-		"Data/Images/TLOU/ellie-passport.png",
-		"Data/Images/TLOU/abby-passport.png",
-		"Data/Images/TLOU/joel-passport.png",
-		"Data/Images/TLOU/tommy-passport.png",
-		"Data/Images/TLOU/dina-passport.png"
+		"../Data/Images/TLOU/ellie-passport.png",
+		"../Data/Images/TLOU/abby-passport.png",
+		"../Data/Images/TLOU/joel-passport.png",
+		"../Data/Images/TLOU/tommy-passport.png",
+		"../Data/Images/TLOU/dina-passport.png"
 	};
 
 	vector<unique_ptr<string>> illegal_images;
 	vector<string> illegal_list = {
-		"Data/Images/TLOU/seraphites.png",
-		"Data/Images/TLOU/firefly2.png"
+		"../Data/Images/TLOU/seraphites.png",
+		"../Data/Images/TLOU/firefly2.png"
 	};
 
 	sf::Vector2f passportPosition;

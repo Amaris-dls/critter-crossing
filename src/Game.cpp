@@ -19,7 +19,7 @@ Game::~Game()
 // We call this once after the game class is instantiated
 bool Game::init()
 {
-	if (!font->openFromFile("Data/Fonts/ff-din/Barlow/Barlow-Regular.ttf"))
+	if (!font->openFromFile("../Data/Fonts/ff-din/Barlow/Barlow-Regular.ttf"))
 	{
 		std::cout << "Failed to load font" << std::endl;
 		return false;
@@ -37,13 +37,13 @@ bool Game::init()
 		return false;
 	}
 	background = std::make_unique<GameObject>();
-	background->initialiseSprite("Data/Images/TLOU/background.png");
+	background->initialiseSprite("../Data/Images/TLOU/background.png");
 
 	accept_button = make_unique<GameObject>();
-	accept_button->initialiseSprite("Data/Images/TLOU/green-stamper.png");
+	accept_button->initialiseSprite("../Data/Images/TLOU/green-stamper.png");
 	accept_button->GetSprite().setScale(sf::Vector2f(0.3f, 0.3f));
 	reject_button = make_unique<GameObject>();
-	reject_button->initialiseSprite("Data/Images/TLOU/red-stamper.png");
+	reject_button->initialiseSprite("../Data/Images/TLOU/red-stamper.png");
 	reject_button->GetSprite().setScale(sf::Vector2f(0.3f, 0.3f));
 	accept_button->GetSprite().setPosition(sf::Vector2f(window.getSize().x/2 +300, window.getSize().y - 200));
 	reject_button->GetSprite().setPosition(sf::Vector2f(window.getSize().x/2 + 150, window.getSize().y - 200));
@@ -51,17 +51,17 @@ bool Game::init()
 	dragged = nullptr;
 
 	accept_sprite = make_unique<GameObject>();
-	accept_sprite->initialiseSprite("Data/Images/TLOU/accept_tlou.png");
+	accept_sprite->initialiseSprite("../Data/Images/TLOU/accept_tlou.png");
 	accept_sprite->GetSprite().setScale(sf::Vector2f(0.1f, 0.1f));
 	reject_sprite = make_unique<GameObject>();
-	reject_sprite->initialiseSprite("Data/Images/TLOU/reject_tlou.png");
+	reject_sprite->initialiseSprite("../Data/Images/TLOU/reject_tlou.png");
 	reject_sprite->GetSprite().setScale(sf::Vector2f(0.1f, 0.1f));
 	passport_accepted = false;
 	passport_rejected = false;
 	clicked_button = false;
 	show_text = false;
 	table = std::make_unique<GameObject>();
-	table->initialiseSprite("Data/Images/TLOU/table.png");
+	table->initialiseSprite("../Data/Images/TLOU/table.png");
 	table->GetSprite().setPosition(sf::Vector2f(-50, window.getSize().y - 160));
 	
 	result_text.makeText("YOUR CONTRACT HAS BEEN TERMINATED", font, 30, window.getSize().x / 2, 200);
@@ -79,24 +79,24 @@ bool Game::init()
 	game_over_text.getText()->setPosition(Vector2f(window.getSize().x/2 - game_over_text.getText()->getGlobalBounds().size.x/2,window.getSize().y/2 - 100));
 
 	instruction_screen = std::make_unique<GameObject>();
-	instruction_screen->initialiseSprite("Data/Images/TLOU/instructions_picked.png");
+	instruction_screen->initialiseSprite("../Data/Images/TLOU/instructions_picked.png");
 	instruction_table = std::make_unique<GameObject>();
-	instruction_table->initialiseSprite("Data/Images/TLOU/instructions_down.png");
+	instruction_table->initialiseSprite("../Data/Images/TLOU/instructions_down.png");
 	instruction_table->GetSprite().setPosition(sf::Vector2f(50, window.getSize().y - 100));
 	instruction_table->GetSprite().setScale({0.5f, 0.5f});
 	
 	tasks = std::make_unique<GameObject>();
-	tasks->initialiseSprite("Data/Images/TLOU/tasks.png");
+	tasks->initialiseSprite("../Data/Images/TLOU/tasks.png");
 	tasks->GetSprite().setScale({1.5f, 1.5f});
 	tasks->GetSprite().setPosition(sf::Vector2f(window.getSize().x / 2 - tasks->GetSprite().getGlobalBounds().size.x / 2, window.getSize().y / 2 - tasks->GetSprite().getGlobalBounds().size.y / 2));
 
-	if (soundManager.loadMusic("Data/Images/TLOU/background_music.mp3")) {
+	if (soundManager.loadMusic("../Data/Images/TLOU/background_music.mp3")) {
 		soundManager.playMusic(true);
 	}
-	soundManager.loadSound("button", "Data/Images/TLOU/button_click.mp3");
-	soundManager.loadSound("stamp", "Data/Images/TLOU/stamp_sound.mp3");
-	soundManager.loadSound("reload", "Data/Images/TLOU/reload.mp3");
-	soundManager.loadSound("shot", "Data/Images/TLOU/shot.mp3");
+	soundManager.loadSound("button", "../Data/Images/TLOU/button_click.mp3");
+	soundManager.loadSound("stamp", "../Data/Images/TLOU/stamp_sound.mp3");
+	soundManager.loadSound("reload", "../Data/Images/TLOU/reload.mp3");
+	soundManager.loadSound("shot", "../Data/Images/TLOU/shot.mp3");
 
 	soldiers = std::make_unique<Enemy>();
 	soldiers_texture = std::make_unique<sf::Texture>();
