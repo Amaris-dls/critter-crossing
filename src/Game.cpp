@@ -107,7 +107,7 @@ bool Game::init()
 	soldiers->setDirection(DirVector(-1, 0));
 	killing = false;
 
-	entry_limit = 1;
+	entry_limit = 10;
 	entry_tracker = 0;
 	entry_tracker_text = std::make_unique<TextClass>();
 	entry_tracker_text->makeText(std::to_string(entry_tracker), font, 30, window.getSize().x - 100, 50);
