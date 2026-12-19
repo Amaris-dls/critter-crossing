@@ -17,4 +17,5 @@ How to Play:
   Drag and drop stamp on passport to stamp the passport
   Hand the passport back to the character by dragging and dropping it on them
   Pass people until the timer runs out to pass through the days shift, getting each pass correct, and not passing more than 10 people
+  View the instructions by clicking the instruction sheet on the table
     
